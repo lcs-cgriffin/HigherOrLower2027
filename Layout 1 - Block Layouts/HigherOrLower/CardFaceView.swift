@@ -14,8 +14,15 @@ struct CardFaceView: View {
     var body: some View {
         VStack {
 
-            // Build the screen here.
-            Text("Challenge 2")
+            // A white card displaying 7. 
+            Text("7")
+                .font(.system(size: 80))
+                .foregroundStyle(Color.black)
+                .frame(width: 120, height: 180)
+                .background(Color.white)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+            
+            Text("The card showing 7")
 
         }
         .frame(width: 400, height: 300)
