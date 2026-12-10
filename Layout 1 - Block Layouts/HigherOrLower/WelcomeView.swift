@@ -13,10 +13,12 @@ struct WelcomeView: View {
 
     var body: some View {
         VStack {
-
-            // Build the screen here.
-            Text("Challenge 1")
-
+     
+            Text("Higher or Lower")
+                .font(.largeTitle)
+     
+            Text("A card game for one player")
+     
         }
         .frame(width: 400, height: 300)
     }
@@ -25,3 +27,4 @@ struct WelcomeView: View {
 #Preview {
     WelcomeView()
 }
+
