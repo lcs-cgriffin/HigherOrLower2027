@@ -18,6 +18,7 @@ struct HigherOrLowerView: View {
         score: 0,
         message: "Will the next card be higher or lower?"
     )
+    
 
     // MARK: - Computed properties
 
@@ -54,11 +55,13 @@ struct HigherOrLowerView: View {
                     guessHigher()
                 }
                 .buttonStyle(.borderedProminent)
-
+                .disabled(!game.hasNextCard)
+                 
                 Button("Lower") {
                     guessLower()
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(!game.hasNextCard)
             }
 
         }

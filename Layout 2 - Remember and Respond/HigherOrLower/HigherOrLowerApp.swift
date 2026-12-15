@@ -21,3 +21,4 @@ struct HigherOrLowerApp: App {
         .windowResizability(.contentSize)
     }
 }
+
