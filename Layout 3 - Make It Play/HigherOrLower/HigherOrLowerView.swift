@@ -20,6 +20,18 @@ struct HigherOrLowerView: View {
     )
 
     // MARK: - Computed properties
+    
+    // A hint: how many cards in the deck are higher than the current card.
+    var higherHint: String {
+        let higher: Int = higherCount(cards: game.cards, current: game.currentCard)
+        return "Higher cards in this deck: \(higher)"
+    }
+    
+    // A hint: how many cards in the deck are lower than the current card.
+    var lowerHint: String {
+        let lower: Int = lowerCount(cards: game.cards, current: game.currentCard)
+        return "Lower cards in this deck: \(lower)"
+    }
 
     var body: some View {
         VStack(spacing: 20) {
@@ -45,6 +57,11 @@ struct HigherOrLowerView: View {
 
             // A message for the player.
             Text(game.message)
+            
+            // A hint.
+            Text(higherHint)
+            
+            Text(lowerHint)
 
             Spacer()
 
