@@ -24,19 +24,19 @@ func lowerCount(cards: [Int], current: Int) -> Int {
 
 // Show the names A, J, Q, and K on the cards and in the messages
 func cardName(value: Int) -> String {
-    if vaule == 1 {
+    if value == 1 {
         return "A"
     }
-    else if vaule == 11 {
+    else if value == 11 {
         return "J"
     }
-    else if vaule == 12 {
+    else if value == 12 {
         return "Q"
     }
-    else if vaule == 13 {
+    else if value == 13 {
         return "K"
     }
     else {
-        return "\(vaule)"
+        return "\(value)"
     }
 }

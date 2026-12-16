@@ -23,6 +23,9 @@ struct HigherOrLowerView: View {
         score: 0,
         message: "Will the next card be higher or lower?"
     )
+    
+    // Shows the all time high score. The screen remembers it.
+    @State var bestScore: Int = 0
 
     // MARK: - Computed properties
     
@@ -51,6 +54,12 @@ struct HigherOrLowerView: View {
             }
 
             Spacer()
+            
+            VStack {
+                Text("Score: \(game.score)")
+                    .font(.title2)
+                Text("Best: \(bestScore)")
+            }
 
             // The card showing now.
             Text("\(cardName(value: game.currentCard))")
@@ -104,9 +113,13 @@ struct HigherOrLowerView: View {
                 startNewGame() }
             .shadow(radius: 6)
 }
+        
         .padding()
-        .frame(width: 420, height: 480)
+        .frame(width: 420, height: 500)
     }
+    
+    
+    
 
     // MARK: - Functions
 
@@ -123,6 +136,9 @@ struct HigherOrLowerView: View {
         if !game.hasNextCard {
             game.message = "Game over. Your score is \(game.score)."
         }
+        if game.score > bestScore {
+            bestScore = game.score
+        }
     }
 
     // Runs when the player clicks Lower.
@@ -137,6 +153,9 @@ struct HigherOrLowerView: View {
         game.position += 1
         if !game.hasNextCard {
             game.message = "Game over. Your score is \(game.score)."
+        }
+        if game.score > bestScore {
+            bestScore = game.score
         }
     }
     
