@@ -57,16 +57,27 @@ struct HigherOrLowerView: View {
                 .font(.system(size: 80))
                 .foregroundStyle(Color.black)
                 .frame(width: 120, height: 180)
-                .background(Color.white)
+                .background(Color.teal)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
+                .shadow(radius: 8)
 
             // A message for the player.
             Text(game.message)
             
-            // A hint.
-            Text(higherHint)
-            
-            Text(lowerHint)
+            HStack {
+                // A hint.
+                Text(higherHint)
+                    .foregroundStyle(Color.black)
+                    .background(Color.yellow)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                
+                
+                Text(lowerHint)
+                    .foregroundStyle(Color.black)
+                    .background(Color.yellow)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                
+            }
 
             Spacer()
 
@@ -77,20 +88,22 @@ struct HigherOrLowerView: View {
                     guessHigher()
                 }
                 .buttonStyle(.borderedProminent)
+                .shadow(radius: 6)
                 .disabled(!game.hasNextCard)
 
                 Button("Lower") {
                     guessLower()
                 }
                 .buttonStyle(.borderedProminent)
+                .shadow(radius: 6)
                 .disabled(!game.hasNextCard)
             }
             
             // Starts again with one of the three decks. 
             Button("Start new game") {
                 startNewGame() }
-
-        }
+            .shadow(radius: 6)
+}
         .padding()
         .frame(width: 420, height: 480)
     }
